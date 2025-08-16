@@ -1,0 +1,30 @@
+@model CrudAda.Models.Pokemon
+@{
+    ViewData["Title"] = "Excluir Pokémon";
+}
+<h1>Excluir Pokémon</h1>
+<h3>Tem certeza que deseja excluir este Pokémon?</h3>
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Imagem</dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrWhiteSpace(Model.ImagemPath))
+            {
+                <img src="@Model.ImagemPath" alt="@Model.Nome" class="img-thumbnail" style="max-height:120px" />
+            }
+        </dd>
+        <dt class="col-sm-2">Número</dt>
+        <dd class="col-sm-10">@Model.Numero</dd>
+        <dt class="col-sm-2">Nome</dt>
+        <dd class="col-sm-10">@Model.Nome</dd>
+        <dt class="col-sm-2">Tipos</dt>
+        <dd class="col-sm-10">@string.Join(", ", Model.Tipos.Select(t => t.Nome))</dd>
+    </dl>
+</div>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>
